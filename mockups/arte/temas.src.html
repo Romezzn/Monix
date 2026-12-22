@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monix: 10 temas</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1d1f23; color: #e9ebee; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 28px clamp(16px, 3vw, 48px) 20px; display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0; }
+  header p { margin: 0; color: #a9aeb6; max-width: 70ch; }
+  #picked { margin-left: auto; color: #fff; font-weight: 600; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 32px 28px; padding: 8px clamp(16px, 3vw, 48px) 56px; }
+  figure { margin: 0; min-width: 0; }
+  .screen { display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
+  .screen, #full .fit { background-size: 100% 100%; }
+  .screen svg, #full svg { display: block; width: 100%; height: auto; }
+  figcaption { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; align-items: start; padding-top: 12px; }
+  .num { font-size: 26px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; font-size: 18px; line-height: 1.3; }
+  .desc { color: #a9aeb6; font-size: 15px; }
+  .pick { font: inherit; font-size: 15px; color: #e9ebee; background: transparent; border: 1px solid #5a5f68; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+  .pick:hover { border-color: #e9ebee; }
+  .pick[aria-pressed="true"] { background: #e9ebee; color: #1d1f23; border-color: #e9ebee; }
+  :focus-visible { outline: 3px solid #6db3ff; outline-offset: 3px; }
+  #full { position: fixed; inset: 0; background: #000; display: none; place-items: center; cursor: zoom-out; }
+  #full.on { display: grid; }
+  #full .fit { width: min(100vw, calc(100vh * 1024 / 600)); }
+</style>
+</head>
+<body>
+<header>
+  <h1>10 temas para el panel</h1>
+  <p>Haz clic en uno para verlo a pantalla completa; las flechas ← → pasan al siguiente y Esc cierra. Los datos son simulados.</p>
+  <div id="picked" role="status"></div>
+</header>
+<main id="grid"></main>
+<div id="full" role="dialog" aria-label="Tema a pantalla completa" tabindex="-1"><div class="fit"></div></div>
+
+<script>
+"use strict";
+/* fondos renderizados con arte/escenas.py */
+const IMG = {/*IMG*/};
+/* ---------- datos simulados ---------- */
+const N = 90, hist = {};
+const walk = (k, v, lo, hi, step) => {
+  const h = hist[k] || (hist[k] = []);
+  let x = h.length ? h[h.length - 1] : v;
+  do { x = Math.max(lo, Math.min(hi, x + (Math.random() - .5) * step + (v - x) * .08)); h.push(x); } while (h.length < N);
+  if (h.length > N) h.shift();
+  return x;
+};
+const D = {};
+const cores = Array.from({ length: 32 }, () => Math.random() * 40);
+function tick() {
+  D.cl = walk("cl", 27, 4, 82, 18); D.ct = walk("ct", 56, 44, 78, 4); D.cc = walk("cc", 5250, 4600, 5700, 260); D.cp = walk("cp", 84, 40, 190, 22);
+  D.gl = walk("gl", 42, 3, 95, 16); D.gt = walk("gt", 48, 34, 71, 3); D.gc = walk("gc", 1980, 300, 2700, 260); D.gp = walk("gp", 168, 25, 390, 40);
+  D.gv = walk("gv", 6.4, 2.5, 18, .5); D.ml = walk("ml", 59, 48, 74, 1.5); D.dn = walk("dn", 38, 1, 95, 22); D.up = walk("up", 9, .4, 28, 6);
+  D.dt = walk("dt", 39, 35, 48, 1); D.io = walk("io", 12, 0, 90, 24);
+  cores.forEach((c, i) => cores[i] = Math.max(1, Math.min(100, c + (Math.random() - .5) * 26 + (D.cl - c) * .15)));
+  const n = new Date();
+  D.hm = n.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  D.hms = n.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  D.day = n.toLocaleDateString("es-ES", { weekday: "long" });
+  D.date = n.toLocaleDateString("es-ES", { day: "numeric", month: "long" });
+  D.year = n.getFullYear();
+}
+const r0 = v => Math.round(v), r1 = v => v.toFixed(1).replace(".", ","), gb = v => r1(v * 32 / 100);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* ---------- dibujo: solo lo que Monix sabe pintar ---------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const T = (x, y, s, z, o = {}) => (o.sh ? T(x + 1.5, y + 2, s, z, { ...o, sh: 0, c: o.sh, o: .75 }) : "") + `<text x="${x}" y="${y}" font-size="${z}" fill="${o.c || "#fff"}" text-anchor="${o.a === "r" ? "end" : o.a === "c" ? "middle" : "start"}" style="font-family:${o.f || "'Segoe UI'"};font-weight:${o.w || 400};${o.st ? `font-stretch:${o.st};` : ""}${o.i ? "font-style:italic;" : ""}${o.o ? `opacity:${o.o};` : ""}font-variant-numeric:tabular-nums">${esc(s)}</text>`;
+const R = (x, y, w, h, c, o = {}) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" rx="${o.r || 0}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 1}"` : ""}${o.o ? ` opacity="${o.o}"` : ""}/>`;
+const L = (x, y, x2, y2, c, w = 1) => `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const C = (x, y, r, c, o = {}) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${o.s ? ` stroke="${o.s}" stroke-width="${o.sw || 1}"` : ""}/>`;
+const pol = (cx, cy, r, d) => [cx + r * Math.sin(d * Math.PI / 180), cy - r * Math.cos(d * Math.PI / 180)];
+const A = (cx, cy, r, a, b, c, w, cap = "round") => { b = Math.min(b, a + 359.9); const [x, y] = pol(cx, cy, r, a), [u, v] = pol(cx, cy, r, b); return `<path d="M${x} ${y}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${u} ${v}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}"/>`; };
+const G = (k, x, y, w, h, o) => {
+  const d = hist[k], lo = o.lo || 0, hi = o.hi || 100;
+  const p = d.map((v, i) => `${(x + i * w / (N - 1)).toFixed(1)} ${(y + h - (v - lo) / (hi - lo) * h).toFixed(1)}`).join("L");
+  return (o.fill ? `<path d="M${x} ${y + h}L${p}L${x + w} ${y + h}Z" fill="${o.fill}"/>` : "") + (o.c ? `<path d="M${p}" fill="none" stroke="${o.c}" stroke-width="${o.w || 2}" stroke-linejoin="round"/>` : "");
+};
+/* barra de segmentos: color fijo o función (i de 0 a 1) */
+const S = (x, y, w, h, n, gap, pct, on, off, r = 0) => { const s = (w - gap * (n - 1)) / n; let o = ""; for (let i = 0; i < n; i++) o += R(x + i * (s + gap), y, s, h, (i + .5) / n * 100 <= pct ? (typeof on === "function" ? on(i / n) : on) : off, { r }); return o; };
+const P = (d, c, w, fill = "none") => `<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+const BAHN = "Bahnschrift,'Segoe UI'", COND = "75%";
+
+/* ---------- 1. Terminal ---------- */
+function terminal() {
+  const f = "'Cascadia Mono',Consolas,monospace", g = "#86f5a0", m = "#3f9a5a", d = "#17402a", y = "#f5d76a", bg = "#06100a";
+  const box = (x, y0, w, h, t) => R(x, y0, w, h, "none", { s: m, sw: 1.5 }) + R(x + 14, y0 - 10, t.length * 9.8 + 14, 20, bg) + T(x + 21, y0 + 5, t, 16, { f, c: g, w: 600 });
+  let o = R(0, 0, 1024, 600, bg);
+  o += T(24, 34, "monix@pc:~$ sensores --vivo", 17, { f, c: m }) + T(1000, 34, D.hms, 17, { f, c: g, a: "r", w: 600 });
+  o += box(24, 64, 640, 286, "cpu i9-14900KF");
+  cores.forEach((v, i) => {
+    const x = 42 + Math.floor(i / 8) * 154, yy = 88 + (i % 8) * 23;
+    o += T(x, yy + 13, String(i).padStart(2, "0"), 15, { f, c: m }) + S(x + 26, yy + 2, 114, 13, 14, 2, v, v > 75 ? y : g, d);
+  });
+  o += T(42, 306, `carga ${String(r0(D.cl)).padStart(3)} %`, 19, { f, c: g, w: 600 }) + T(204, 306, `${r0(D.ct)} °C`, 19, { f, c: y, w: 600 }) + T(306, 306, `${r0(D.cc)} MHz`, 19, { f, c: g }) + T(448, 306, `${r0(D.cp)} W`, 19, { f, c: g });
+  o += S(42, 322, 604, 12, 60, 3, D.cl, g, d);
+  o += box(688, 64, 312, 286, "gpu rtx 4090");
+  o += T(708, 140, r0(D.gl) + "%", 60, { f, c: g, w: 600 }) + T(982, 118, r0(D.gt) + " °C", 20, { f, c: y, a: "r", w: 600 }) + T(982, 144, r0(D.gp) + " W", 20, { f, c: g, a: "r" });
+  o += G("gl", 706, 168, 276, 96, { c: g, w: 2, fill: "#86f5a022" }) + L(706, 264, 982, 264, m);
+  o += T(706, 306, `vram ${r1(D.gv)}/24 GB`, 19, { f, c: g }) + S(706, 322, 276, 12, 27, 3, D.gv / .24, g, d);
+  o += box(24, 382, 312, 194, "memoria");
+  o += T(42, 432, gb(D.ml) + " GB", 32, { f, c: g, w: 600 }) + T(318, 432, "de 32", 17, { f, c: m, a: "r" }) + S(42, 450, 276, 24, 23, 4, D.ml, i => i > .8 ? y : g, d);
+  o += T(42, 516, "usada", 17, { f, c: m }) + T(318, 516, r0(D.ml) + " %", 17, { f, c: g, a: "r" }) + T(42, 548, "libre", 17, { f, c: m }) + T(318, 548, gb(100 - D.ml) + " GB", 17, { f, c: g, a: "r" });
+  o += box(356, 382, 308, 194, "red");
+  o += T(374, 426, "↓ " + r1(D.dn) + " MB/s", 19, { f, c: g, w: 600 }) + T(374, 454, "↑ " + r1(D.up) + " MB/s", 19, { f, c: y, w: 600 }) + G("dn", 374, 472, 272, 86, { c: g, fill: "#86f5a022" }) + G("up", 374, 472, 272, 86, { c: y });
+  o += box(688, 382, 312, 194, "discos");
+  [["C:", 77, "422 GB"], ["D:", 94, "278 GB"], ["E:", 95, "133 GB"], ["F:", 6, "439 GB"]].forEach(([n, p, l], i) => { const yy = 410 + i * 40; o += T(706, yy + 14, n, 17, { f, c: g }) + S(738, yy, 142, 17, 14, 3, p, p > 90 ? y : g, d) + T(982, yy + 14, l, 17, { f, c: g, a: "r" }); });
+  return o;
+}
+
+/* ---------- 2. Plano técnico ---------- */
+function plano() {
+  const f = BAHN, w = "#eaf2ff", s = "#8fb4ee", bg = "#1c4a96", v2 = "#2b5cab";
+  let o = R(0, 0, 1024, 600, bg);
+  for (let x = 24; x <= 1000; x += 24.4) o += L(x, 24, x, 576, "#255399", 1);
+  for (let y = 24; y <= 576; y += 24) o += L(24, y, 1000, y, "#255399", 1);
+  o += R(24, 24, 976, 552, "none", { s: w, sw: 2 });
+  /* placa */
+  o += R(300, 64, 400, 440, bg, { s: w, sw: 2 });
+  o += R(380, 120, 130, 130, v2, { s: w, sw: 2 }) + R(400, 140, 90, 90, bg, { s, sw: 1 }) + T(445, 199, r0(D.cl) + "%", 34, { f, a: "c", c: w, w: 600 });
+  for (let i = 0; i < 9; i++) { const k = 390 + i * 13.75; o += L(k, 112, k, 120, s) + L(k, 250, k, 258, s) + L(372, k - 260, 380, k - 260, s) + L(510, k - 260, 518, k - 260, s); }
+  for (let i = 0; i < 4; i++) { const x = 560 + i * 28, h = 160 * D.ml / 100; o += R(x, 104, 16, 160, bg, { s: w, sw: 1.5 }) + R(x + 3, 264 - h, 10, h - 3, w); }
+  o += R(330, 310, 340, 74, v2, { s: w, sw: 2 });
+  [390, 500, 610].forEach(x => { o += C(x, 347, 28, bg, { s: w, sw: 1.5 }) + C(x, 347, 7, w); for (let a = 0; a < 360; a += 45) { const [p, q] = pol(x, 347, 9, a), [u, z] = pol(x, 347, 25, a + 30); o += L(p, q, u, z, s, 1.5); } });
+  o += R(360, 420, 200, 34, bg, { s: w, sw: 1.5 }) + R(364, 424, 192 * .77, 26, w) + C(576, 437, 5, "none", { s: w, sw: 1.5 });
+  o += R(610, 416, 44, 44, bg, { s: w, sw: 1.5 }) + L(618, 438, 646, 438, s) + L(632, 424, 632, 452, s);
+  /* cotas */
+  const lead = (pts, c = w) => P("M" + pts.map(p => p.join(" ")).join("L"), c, 1.5) + C(pts[0][0], pts[0][1], 4, c);
+  const note = (x, y, t, v, sub, a) => T(x, y, t, 17, { f, c: s, a }) + T(x, y + 38, v, 36, { f, c: w, a, w: 600 }) + T(x, y + 64, sub, 17, { f, c: w, a });
+  o += lead([[380, 160], [330, 130], [48, 130]]) + note(48, 72, "Procesador i9-14900KF", "", "", "l").replace(/<text[^>]*><\/text>/g, "") + T(48, 118, r0(D.ct) + " °C", 38, { f, c: w, w: 600 }) + T(48, 158, r0(D.cc) + " MHz", 19, { f, c: w }) + T(48, 184, r0(D.cp) + " W", 19, { f, c: w });
+  o += lead([[330, 347], [290, 330], [48, 330]]) + T(48, 272, "Gráfica RTX 4090", 17, { f, c: s }) + T(48, 318, r0(D.gl) + " %", 38, { f, c: w, w: 600 }) + T(48, 358, r0(D.gt) + " °C", 19, { f, c: w }) + T(48, 384, r0(D.gp) + " W", 19, { f, c: w }) + T(48, 410, r1(D.gv) + " de 24 GB", 19, { f, c: w });
+  o += lead([[660, 184], [716, 130], [976, 130]]) + T(976, 72, "Memoria, 4 módulos", 17, { f, c: s, a: "r" }) + T(976, 118, gb(D.ml) + " GB", 38, { f, c: w, a: "r", w: 600 }) + T(976, 158, `${r0(D.ml)} % de 32 GB`, 19, { f, c: w, a: "r" });
+  o += lead([[654, 430], [708, 376], [708, 312], [720, 300], [976, 300]]) + T(976, 242, "Red", 17, { f, c: s, a: "r" }) + T(976, 288, "↓ " + r1(D.dn) + " MB/s", 34, { f, c: w, a: "r", w: 600 }) + T(976, 328, "↑ " + r1(D.up) + " MB/s", 19, { f, c: w, a: "r" }) + G("dn", 800, 344, 176, 56, { c: w, w: 1.5 }) + L(800, 402, 976, 402, s);
+  o += lead([[400, 454], [360, 530], [48, 530]]) + T(48, 472, "Unidad del sistema", 17, { f, c: s }) + T(48, 518, "422 GB libres", 32, { f, c: w, w: 600 }) + T(48, 558, `${r0(D.dt)} °C, salud 98 %`, 19, { f, c: w });
+  /* cajetín */
+  o += R(720, 456, 280, 120, bg, { s: w, sw: 2 }) + L(720, 520, 1000, 520, w, 1.5) + L(880, 520, 880, 576, w, 1.5) + T(736, 505, D.hm, 44, { f, c: w, w: 600 }) + T(984, 500, "Hoja 1", 17, { f, c: s, a: "r" }) + T(736, 554, D.date, 17, { f, c: w }) + T(896, 554, "Esc. 1:1", 17, { f, c: w });
+  return o;
+}
+
+/* ---------- 3. Agujero negro ---------- */
+function agujero() {
+  const f = BAHN, w = "#fff7ea", s = "#d9b48c", o1 = { f, w: 300, st: COND, c: w }, o2 = { f, c: s };
+  let o = "";
+  const cx = 512, cy = 282, r = 290;
+  o += A(cx, cy, r, 226, 314, "#ffffff24", 4) + A(cx, cy, r, 226, 226 + 88 * D.cl / 100, "#ffb765", 6);
+  o += A(cx, cy, r, 46, 134, "#ffffff24", 4) + A(cx, cy, r, 134 - 88 * D.gl / 100, 134, "#8fb8ff", 6);
+  o += T(cx + 8, cy + 8, r0(D.ct) + "°", 104, { ...o1, a: "c" });
+  const col = (x, a, n, v, l, k) => T(x, 50, n, 22, { ...o2, a, c: k }) + T(x, 128, v + "%", 86, { ...o1, a }) + T(x, 162, l, 21, { ...o2, a, c: w });
+  o += col(32, "l", "CPU", r0(D.cl), `${r0(D.cp)} W  ·  ${r0(D.cc)} MHz`, "#ffb765") + col(992, "r", "GPU", r0(D.gl), `${r0(D.gt)} °C  ·  ${r0(D.gp)} W`, "#8fb8ff");
+  const low = (x, a, n, v, u) => T(x, 524, n, 20, { ...o2, a }) + T(x, 568, v, 43, { ...o1, a });
+  o += low(32, "l", "Memoria", gb(D.ml) + " GB") + low(236, "l", "VRAM", r1(D.gv) + " GB") + low(788, "r", "Bajada", r1(D.dn) + " MB/s") + low(992, "r", "Disco C", "422 GB");
+  o += T(502, 524, D.date, 20, { ...o2, a: "c" }) + T(502, 568, D.hm, 43, { ...o1, a: "c" });
+  return o;
+}
+
+/* ---------- 4. Neón 84 ---------- */
+function neon() {
+  const f = "Orbitron,Bahnschrift", c = "#3df2ff", p = "#ff4fc3", y = "#ffd75e";
+  let o = `<defs><linearGradient id="n1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12052e"/><stop offset=".62" stop-color="#4a0f63"/><stop offset="1" stop-color="#a81d74"/></linearGradient><linearGradient id="n2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".55" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff2f92"/></linearGradient><linearGradient id="n3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b0a55"/><stop offset="1" stop-color="#0c0322"/></linearGradient><mask id="nc"><rect width="1024" height="392" fill="#fff"/>${[[250, 5], [280, 8], [312, 11], [346, 14], [380, 14]].map(([y, h]) => R(320, y, 384, h, "#000")).join("")}</mask></defs>`;
+  o += R(0, 0, 1024, 392, "url(#n1)") + `<g mask="url(#nc)">` + C(512, 270, 176, "url(#n2)") + "</g>";
+  o += R(0, 392, 1024, 208, "url(#n3)");
+  for (let i = -14; i <= 14; i++) o += `<line x1="${512 + i * 30}" y1="392" x2="${512 + i * 150}" y2="600" stroke="#ff4fc3" stroke-width="1.5" opacity=".6"/>`;
+  [392, 402, 416, 436, 464, 504, 560].forEach((yy, i) => o += R(0, yy, 1024, 1 + i * .3, p, { o: .7 }));
+  o += T(512, 214, D.hm, 82, { f, w: 900, a: "c", c: "#2a0838" });
+  const side = (x, a, col, n, l, t, w, ex) => { const e = a === "r"; return T(x, 62, n, 22, { f, w: 700, c: col, a }) + T(x, 148, r0(l) + "%", 76, { f, w: 900, a }) + S(e ? x - 270 : x, 172, 270, 20, 18, 4, l, col, "#ffffff1f") + T(x, 236, `${r0(t)} °C`, 28, { f, w: 700, a }) + T(x, 272, `${r0(w)} W`, 20, { f, a, c: "#e8d6ff" }) + T(x, 302, ex, 20, { f, a, c: "#e8d6ff" }); };
+  o += side(36, "l", c, "CPU", D.cl, D.ct, D.cp, r0(D.cc) + " MHz") + side(988, "r", p, "GPU", D.gl, D.gt, D.gp, r1(D.gv) + " GB VRAM");
+  [["RAM", gb(D.ml) + " GB", D.ml, y], ["Bajada", r1(D.dn) + " MB/s", D.dn, c], ["Subida", r1(D.up) + " MB/s", D.up * 3, p], ["Disco C", "422 GB", 77, y]].forEach(([n, v, q, k], i) => { const x = 36 + i * 244; o += R(x, 446, 220, 122, "#0c0322", { s: k, sw: 2, r: 6 }) + T(x + 16, 476, n, 17, { f, c: k, w: 700 }) + T(x + 16, 520, v, 27, { f, w: 700 }) + R(x + 16, 540, 188, 10, "#ffffff22") + R(x + 16, 540, 188 * Math.min(q, 100) / 100, 10, k); });
+  return o;
+}
+
+/* ---------- 5. Puente de mando ---------- */
+function puente() {
+  const f = BAHN, c = "#7fe9ff", w = "#eafcff", am = "#ffc35a", d = "#7fe9ff40", s = "#8fc3d4";
+  const cx = 512, cy = 206; let o = "";
+  /* mira central */
+  o += A(cx, cy, 128, -140, 140, d, 10, "butt") + A(cx, cy, 128, -140, -140 + 2.8 * D.cl, D.cl > 80 ? am : c, 10, "butt");
+  for (let i = 0; i <= 28; i++) { const a = -140 + i * 10, [x, y] = pol(cx, cy, 140, a), [u, v] = pol(cx, cy, i % 7 ? 146 : 154, a); o += L(x, y, u, v, c, i % 7 ? 1.2 : 2.5); }
+  o += T(cx, cy - 46, "CPU", 22, { f, c, a: "c" }) + T(cx, cy + 34, r0(D.cl) + "%", 88, { f, c: w, a: "c", w: 600, sh: "#04121c" }) + T(cx, cy + 72, `${r0(D.ct)} °C  ·  ${r0(D.cp)} W`, 24, { f, c: w, a: "c", sh: "#04121c" });
+  /* escalas laterales */
+  const tape = (x, v, n, t, dir) => { let q = L(x, 96, x, 316, c, 2); for (let i = 0; i <= 10; i++) q += L(x, 316 - i * 22, x + dir * (i % 5 ? 8 : 16), 316 - i * 22, c, i % 5 ? 1.2 : 2.5); const y = 316 - v * 2.2; return q + P(`M${x} ${y}l${-dir * 14} -9v18Z`, c, 1, c) + T(x - dir * 20, y + 8, t, 24, { f, c: w, a: dir > 0 ? "r" : "l", w: 600, sh: "#04121c" }) + T(x, 84, n, 18, { f, c, a: "c" }); };
+  o += tape(330, D.ml, "RAM", r0(D.ml) + "%", 1) + tape(694, D.gl, "GPU", r0(D.gl) + "%", -1);
+  /* blanco fijado en la luna */
+  const [mx, my, q] = [842, 118, 60]; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => o += P(`M${mx + a * q} ${my + b * (q - 20)}V${my + b * q}H${mx + a * (q - 20)}`, am, 2.5));
+  o += T(916, 96, "GPU", 20, { f, c: am }) + T(916, 132, r0(D.gt) + " °C", 34, { f, c: w, w: 600 }) + T(916, 160, r0(D.gp) + " W", 22, { f, c: w });
+  o += T(28, 56, D.hm, 40, { f, c: w, w: 600 }) + T(28, 84, D.date, 18, { f, c });
+  /* consola */
+  [["RAM", gb(D.ml) + " GB", D.ml], ["VRAM", r1(D.gv) + " GB", D.gv / .24], ["Disco C", "422 GB", 77]].forEach(([n, v, p], i) => { const y = 480 + i * 38; o += T(46, y, n, 19, { f, c: s }) + T(298, y, v, 20, { f, c: w, a: "r", w: 600 }) + S(46, y + 8, 252, 7, 42, 2, p, p > 85 ? am : c, d); });
+  o += T(356, 474, "CPU", 18, { f, c }) + T(398, 474, "GPU", 18, { f, c: am }) + T(668, 474, r0(D.cc) + " MHz", 18, { f, c: w, a: "r" });
+  for (let i = 0; i < 4; i++) o += L(354, 488 + i * 28, 670, 488 + i * 28, "#7fe9ff22");
+  o += G("gl", 354, 488, 316, 84, { c: am, w: 2 }) + G("cl", 354, 488, 316, 84, { c, w: 2, fill: "#7fe9ff20" });
+  o += T(726, 482, "↓ Bajada", 18, { f, c: s }) + T(726, 514, r1(D.dn) + " MB/s", 27, { f, c: w, w: 600 }) + T(978, 482, "↑ Subida", 18, { f, c: s, a: "r" }) + T(978, 514, r1(D.up) + " MB/s", 27, { f, c: w, w: 600, a: "r" }) + G("dn", 726, 526, 252, 46, { c, w: 2, fill: "#7fe9ff20" });
+  return o;
+}
+
+/* ---------- 6. Ciudad de hilos ---------- */
+function ciudad() {
+  const f = "'Segoe UI Variable Display','Segoe UI'", w = "#fff", pk = "#ff8ad0", cy = "#74e6ff", ink = "#33103f", s = "#e3c9f2";
+  let o = "";
+  cores.forEach((v, i) => {
+    const x = 22 + i * 30.8, n = Math.max(2, Math.round(v * .26) + 2), h = n * 9, p = i < 16, c = v > 85 ? "#ffd166" : p ? pk : cy;
+    o += R(x, 446 - h - 7, 25, h + 7, "#0b0618") + R(x + 11.5, 446 - h - 16, 2, 9, "#0b0618");
+    for (let k = 0; k < n; k++) o += R(x + 3, 446 - (k + 1) * 9 + 2, 19, 5, c);
+    for (let k = 0; k < Math.min(n, 8); k++) o += R(x + 3, 450 + k * 6, 19, 3, c, { o: .42 - k * .05 });
+    o += R(x + 8.4, 446 - h, 1.6, h, "#0b0618") + R(x + 15, 446 - h, 1.6, h, "#0b0618");
+  });
+  o += T(512, 226, D.hm, 96, { f, w: 600, a: "c", c: ink }) + T(512, 262, `${cap(D.day)}, ${D.date}`, 21, { f, a: "c", c: ink, w: 600 });
+  const side = (x, a, n, l, t, e, k) => T(x, 52, n, 24, { f, a, c: k, w: 600 }) + T(x, 124, r0(l) + "%", 78, { f, a, w: 600 }) + T(x, 158, `${r0(t)} °C  ·  ${r0(e)} W`, 22, { f, a, c: s });
+  o += side(30, "l", "CPU", D.cl, D.ct, D.cp, pk) + side(994, "r", "GPU", D.gl, D.gt, D.gp, cy);
+  [["Memoria", gb(D.ml) + " GB"], ["VRAM", r1(D.gv) + " GB"], ["Bajada", r1(D.dn) + " MB/s"], ["Subida", r1(D.up) + " MB/s"], ["Disco C", "422 GB"]].forEach(([n, v], i) => { const x = 110 + i * 201; o += T(x, 540, n, 18, { f, a: "c", c: s, sh: "#0b0618" }) + T(x, 576, v, 32, { f, a: "c", w: 600, sh: "#0b0618" }); });
+  return o;
+}
+
+/* ---------- 7. Carreras ---------- */
+function carreras() {
+  const f = BAHN, y = "#ffe500", gr = "#19e36b", re = "#ff2a2a", bl = "#3d7bff", ma = "#d04bff";
+  const o1 = { f, w: 600, st: COND };
+  let o = R(0, 0, 1024, 600, "#08090b");
+  for (let i = 0; i < 15; i++) { const on = i / 15 * 100 < D.cl * 1.25, c = i < 5 ? gr : i < 10 ? re : bl; o += C(92 + i * 60, 44, 20, on ? c : "#1c1f25"); }
+  const tile = (x, yy, w, h, n, v, c, ink = "#000", z = 62) => R(x, yy, w, h, "#14171c", { r: 6 }) + R(x, yy, w, 32, c, { r: 6 }) + R(x, yy + 16, w, 16, c) + T(x + 14, yy + 24, n, 21, { ...o1, c: ink }) + T(x + w - 14, yy + h - 18, v, z, { ...o1, a: "r" });
+  o += tile(24, 84, 300, 122, "Temp. CPU", r0(D.ct) + "°", D.ct > 70 ? re : gr) + tile(24, 218, 300, 122, "Frecuencia MHz", r0(D.cc), "#c9ced6") + tile(24, 352, 300, 122, "Consumo CPU", r0(D.cp) + " W", "#c9ced6");
+  o += tile(700, 84, 300, 122, "Temp. GPU", r0(D.gt) + "°", D.gt > 70 ? re : gr) + tile(700, 218, 300, 122, "VRAM GB", r1(D.gv), ma) + tile(700, 352, 300, 122, "Consumo GPU", r0(D.gp) + " W", "#c9ced6");
+  o += R(340, 84, 344, 390, "#000", { s: y, sw: 4, r: 10 }) + T(512, 128, "CPU %", 27, { ...o1, c: y, a: "c" }) + T(512, 372, r0(D.cl), 300, { f, w: 700, st: COND, a: "c", c: y }) + T(366, 448, "GPU", 27, { ...o1, c: "#c9ced6" }) + T(658, 452, r0(D.gl) + " %", 54, { ...o1, a: "r" });
+  o += R(24, 490, 976, 86, "#14171c", { r: 6 });
+  o += T(40, 520, "RAM", 21, { ...o1, c: y }) + T(324, 520, gb(D.ml) + " GB", 21, { ...o1, a: "r" }) + S(40, 534, 284, 26, 20, 3, D.ml, i => i > .8 ? re : i > .6 ? y : gr, "#2a2f37");
+  o += T(364, 520, "Bajada", 21, { ...o1, c: y }) + T(364, 562, r1(D.dn) + " MB/s", 38, o1) + T(546, 520, "Subida", 21, { ...o1, c: y }) + T(546, 562, r1(D.up) + " MB/s", 38, o1) + T(726, 520, "Libre C", 21, { ...o1, c: y }) + T(726, 562, "422 GB", 38, o1) + T(984, 520, "Hora", 21, { ...o1, c: y, a: "r" }) + T(984, 562, D.hm, 38, { ...o1, a: "r" });
+  return o;
+}
+
+/* ---------- 8. Magma ---------- */
+function magma() {
+  const f = BAHN, w = "#fff1dc", e = "#ff9a4a", o1 = { f, w: 600, st: COND, c: w }, o2 = { f, c: e };
+  let o = "";
+  o += T(36, 62, "CPU", 28, o2) + T(30, 252, r0(D.ct) + "°", 232, { ...o1, w: 700 }) + T(38, 300, `${r0(D.cc)} MHz`, 25, { f, c: w });
+  o += T(478, 48, "GPU", 24, o2) + T(474, 142, r0(D.gt) + "°", 112, { ...o1, w: 700 }) + T(728, 108, r0(D.gl) + " %", 40, { ...o1, a: "r" }) + T(728, 142, r0(D.gp) + " W", 27, { f, c: w, a: "r" });
+  o += T(996, 104, D.hm, 84, { ...o1, a: "r" }) + T(996, 142, D.date, 21, { ...o2, a: "r" });
+  o += T(722, 290, "Memoria", 21, { ...o2, a: "r" }) + T(722, 346, gb(D.ml) + " GB", 56, { ...o1, a: "r" });
+  o += T(996, 290, "Red", 21, { ...o2, a: "r" }) + T(996, 338, "↓ " + r1(D.dn) + " MB/s", 42, { ...o1, a: "r" }) + T(996, 376, "↑ " + r1(D.up) + " MB/s", 26, { f, c: w, a: "r" });
+  o += T(36, 432, "Carga CPU", 21, o2) + T(34, 510, r0(D.cl) + " %", 80, o1) + T(326, 510, r0(D.cp) + " W", 32, { ...o1, a: "r" }) + S(36, 536, 290, 24, 24, 3, D.cl, i => i > .75 ? "#fff0b0" : i > .4 ? "#ffa02e" : "#ff5a1a", "#ffffff14");
+  o += T(410, 500, "VRAM", 21, o2) + T(410, 562, r1(D.gv) + " GB", 58, o1);
+  o += T(996, 500, "Disco C", 21, { ...o2, a: "r" }) + T(996, 562, "422 GB", 58, { ...o1, a: "r" });
+  return o;
+}
+
+/* ---------- 9. Reactor ---------- */
+function reactor() {
+  const f = BAHN, c = "#5fe6ff", w = "#f2fdff", s = "#8fb0bd", am = "#ffb84d", cx = 300, cy = 300;
+  let o = "";
+  for (let i = 0; i < 60; i++) { const on = i / 60 * 100 < D.cl; o += A(cx, cy, 253, i * 6 + .9, i * 6 + 5.1, on ? (i > 47 ? am : c) : "#ffffff12", 18, "butt"); }
+  o += T(cx, 246, "CPU", 25, { f, a: "c", c }) + T(cx, 334, r0(D.cl), 118, { f, a: "c", w: 700, c: w }) + T(cx, 376, `${r0(D.ct)} °C`, 32, { f, a: "c", w: 600, c: w }) + T(cx, 404, `${r0(D.cp)} W`, 21, { f, a: "c", c: s });
+  [["GPU", r0(D.gl) + " %", D.gl, `${r0(D.gt)} °C  ·  ${r0(D.gp)} W`], ["VRAM", r1(D.gv) + " GB", D.gv / .24, "de 24 GB"], ["Memoria", gb(D.ml) + " GB", D.ml, "de 32 GB"], ["Bajada", r1(D.dn) + " MB/s", D.dn, `subida ${r1(D.up)} MB/s`], ["Disco C", "422 GB", 77, `libres  ·  ${r0(D.dt)} °C`]].forEach(([n, v, p, t], i) => {
+    const y = 92 + i * 104;
+    o += S(630, y - 7, 356, 14, 60, 1.5, p, q => q > .8 ? am : c, "#ffffff0a") + T(630, y - 22, n, 23, { f, c: w, w: 600 }) + T(988, y - 22, v, 31, { f, c: w, a: "r", w: 600 }) + T(988, y + 38, t, 18, { f, c: s, a: "r" });
+  });
+  o += T(630, 582, `${D.hm}  ·  ${cap(D.day)}, ${D.date}`, 20, { f, c });
+  return o;
+}
+
+/* ---------- 10. Sistema solar ---------- */
+function solar() {
+  const f = "'Segoe UI Variable Display','Segoe UI'", w = "#fff", s = "#c9d6f5", ink = "#2c0800", sh = "#050818";
+  let o = "";
+  /* la carga de la CPU recorre el borde del Sol */
+  o += A(-70, 300, 322, 42, 138, "#ffffff30", 5) + A(-70, 300, 322, 138 - .96 * D.cl, 138, "#fff3c0", 8);
+  o += T(26, 214, "CPU", 28, { f, w: 700, c: ink }) + T(20, 322, r0(D.ct) + "°", 122, { f, w: 700, c: ink }) + T(26, 366, r0(D.cl) + " %", 38, { f, w: 700, c: ink }) + T(26, 400, r0(D.cp) + " W", 27, { f, w: 700, c: ink });
+  const orb = (x, y, r, p, c) => C(x, y, r, "none", { s: "#ffffff30", sw: 2 }) + A(x, y, r, 0, 3.6 * p, c, 5);
+  const lab = (x, y, a, n, v, t, c) => T(x, y, n, 20, { f, a, c, w: 600, sh }) + T(x, y + 40, v, 40, { f, a, w: 600, c: w, sh }) + T(x, y + 66, t, 19, { f, a, c: s, sh });
+  o += orb(430, 168, 64, D.gl, "#7cc4ff") + lab(430, 264, "c", "GPU", r0(D.gl) + " %", `${r0(D.gt)} °C  ·  ${r0(D.gp)} W`, "#7cc4ff");
+  o += orb(712, 196, 104, D.ml, "#ffd2a0") + lab(834, 172, "l", "Memoria", gb(D.ml) + " GB", `${r0(D.ml)} % de 32 GB`, "#ffd2a0");
+  o += orb(548, 452, 44, D.dn, "#ff9a78") + lab(548, 522, "c", "Red", "↓ " + r1(D.dn) + " MB/s", "", "#ff9a78");
+  o += lab(846, 526, "c", "Disco C", "422 GB libres", "", "#f5dfae");
+  o += T(996, 62, D.hm, 54, { f, w: 300, a: "r" }) + T(996, 92, D.date, 20, { f, a: "r", c: s });
+  return o;
+}
+
+const THEMES = [
+  ["Terminal", "Fósforo verde y los 32 hilos de la CPU a la vista. El más completo en datos.", terminal],
+  ["Plano técnico", "Tu PC dibujado como un plano: la RAM se llena y cada pieza lleva su cota.", plano],
+  ["Agujero negro", "La luz del disco se curva como en la realidad. La temperatura de la CPU, dentro del horizonte.", agujero, "agujero"],
+  ["Neón 84", "Sol, rejilla y colores ochenteros, con el reloj en el centro.", neon],
+  ["Puente de mando", "Tu nave en órbita: visor con la CPU, la luna como blanco de la GPU y la consola abajo.", puente, "puente"],
+  ["Ciudad de hilos", "Cada rascacielos es uno de los 32 hilos de la CPU y crece con su carga.", ciudad, "ciudad"],
+  ["Carreras", "Volante de competición: las luces de arriba suben con la carga de la CPU.", carreras],
+  ["Magma", "Placas de roca separadas por lava, con las temperaturas como protagonistas.", magma, "magma"],
+  ["Reactor", "La CPU es el núcleo y alimenta con energía los conductos de los demás datos.", reactor, "reactor"],
+  ["Sistema solar", "El Sol es la CPU, la Tierra la GPU, Júpiter la memoria, Marte la red y Saturno el disco.", solar, "solar"],
+];
+
+/* ---------- galería ---------- */
+const svg = i => `<svg viewBox="0 0 1024 600" role="img" aria-label="Tema ${THEMES[i][0]}" xmlns="http://www.w3.org/2000/svg">${THEMES[i][2]()}</svg>`;
+const grid = document.getElementById("grid"), full = document.getElementById("full"), fit = full.firstElementChild, picked = document.getElementById("picked");
+let open = -1, sel = new Set();
+try { sel = new Set(JSON.parse(localStorage.getItem("monix-temas-2") || "[]")); } catch { }
+grid.innerHTML = THEMES.map(([n, d], i) => `<figure><button class="screen" data-i="${i}" aria-label="Ver ${n} a pantalla completa"></button><figcaption><span class="num">${i + 1}</span><div><div class="name">${n}</div><div class="desc">${d}</div></div><button class="pick" data-p="${i}" aria-pressed="false">Me gusta</button></figcaption></figure>`).join("");
+const screens = [...grid.querySelectorAll(".screen")];
+const marks = () => { grid.querySelectorAll(".pick").forEach(b => b.setAttribute("aria-pressed", sel.has(+b.dataset.p))); picked.textContent = sel.size ? "Me gustan: " + [...sel].sort((a, b) => a - b).map(i => `${i + 1} ${THEMES[i][0]}`).join(", ") : ""; };
+const back = (el, i) => el.style.backgroundImage = THEMES[i][3] ? `url(${IMG[THEMES[i][3]]})` : "none";
+screens.forEach((b, i) => back(b, i));
+const draw = () => { if (open >= 0) fit.innerHTML = svg(open); else screens.forEach((b, i) => b.innerHTML = svg(i)); };
+const show = i => { const was = open; open = i; if (i >= 0) back(fit, i); full.classList.toggle("on", i >= 0); document.body.style.overflow = i >= 0 ? "hidden" : ""; draw(); if (i >= 0) full.focus(); else if (was >= 0) screens[was].focus(); };
+grid.addEventListener("click", e => {
+  const s = e.target.closest(".screen"), p = e.target.closest(".pick");
+  if (s) show(+s.dataset.i);
+  if (p) { const i = +p.dataset.p; sel.has(i) ? sel.delete(i) : sel.add(i); try { localStorage.setItem("monix-temas-2", JSON.stringify([...sel])); } catch { } marks(); }
+});
+full.addEventListener("click", () => show(-1));
+addEventListener("keydown", e => { if (open < 0) return; if (e.key === "Escape") show(-1); if (e.key === "ArrowRight") show((open + 1) % 10); if (e.key === "ArrowLeft") show((open + 9) % 10); });
+tick(); marks(); draw();
+const n = +location.hash.slice(1); if (n >= 1 && n <= 10) show(n - 1);
+setInterval(() => { tick(); draw(); }, 1000);
+</script>
+</body>
+</html>

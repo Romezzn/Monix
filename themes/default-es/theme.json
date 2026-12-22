@@ -1,0 +1,1840 @@
+{
+  "author": "Monix",
+  "background": "#0A0E13",
+  "color": "#E8EEF5",
+  "height": 600.0,
+  "name": "Monix (español)",
+  "overlay": [
+    {
+      "color": "#00D1FF",
+      "font": "Orbitron",
+      "size": 24.0,
+      "text": "RomeZz",
+      "type": "text",
+      "weight": "black",
+      "x": 24.0,
+      "y": 14.899999618530273
+    },
+    {
+      "color": "#7C8A9E",
+      "size": 15.0,
+      "text": "{date:dddd, d MMMM yyyy}",
+      "type": "text",
+      "x": 151.6999969482422,
+      "y": 23.0
+    },
+    {
+      "align": "right",
+      "size": 30.0,
+      "text": "{time:HH:mm:ss}",
+      "type": "text",
+      "weight": "semibold",
+      "x": 1000.0,
+      "y": 10.0
+    },
+    {
+      "color": "#FFFFFF14",
+      "thickness": 1.0,
+      "type": "line",
+      "w": 976.0,
+      "x": 24.0,
+      "y": 64.0
+    },
+    {
+      "background": "#FFFFFF30",
+      "color": "#00D1FF",
+      "h": 8.0,
+      "type": "pages",
+      "w": 1024.0,
+      "x": 0.0,
+      "y": 572.0
+    }
+  ],
+  "page_duration": 12.0,
+  "pages": [
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "CPU",
+          "h": 246.0,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 13.0,
+          "text": "CPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 96.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 13.0,
+          "text": "{cpu.name}",
+          "type": "text",
+          "x": 480.0,
+          "y": 94.0
+        },
+        {
+          "background": "#FFFFFF14",
+          "color": "#00D1FF",
+          "group": "CPU",
+          "h": 200.0,
+          "sensor": "cpu.load",
+          "thickness": 16.0,
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "gauge",
+          "w": 200.0,
+          "x": 40.0,
+          "y": 118.0
+        },
+        {
+          "align": "center",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "size": 52.0,
+          "text": "{cpu.load:nounit}%",
+          "type": "text",
+          "weight": "bold",
+          "x": 142.8000030517578,
+          "y": 178.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 13.0,
+          "text": "{cpu.threads} hilos",
+          "type": "text",
+          "x": 140.0,
+          "y": 296.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 15.0,
+          "text": "Frecuencia",
+          "type": "text",
+          "x": 272.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "size": 17.0,
+          "text": "{cpu.clock}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 130.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 15.0,
+          "text": "Temperatura",
+          "type": "text",
+          "x": 272.0,
+          "y": 160.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "sensor": "cpu.temp",
+          "size": 17.0,
+          "text": "{cpu.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 160.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "size": 15.0,
+          "text": "Consumo",
+          "type": "text",
+          "x": 272.0,
+          "y": 190.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "size": 17.0,
+          "text": "{cpu.power}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 190.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF30",
+          "grid": "#FFFFFF10",
+          "group": "CPU",
+          "h": 84.0,
+          "max": 100.0,
+          "min": 0.0,
+          "sensor": "cpu.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 200.0,
+          "x": 272.0,
+          "y": 226.0
+        },
+        {
+          "color": "#121922",
+          "group": "GPU",
+          "h": 246.0,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 13.0,
+          "text": "GPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 96.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 13.0,
+          "text": "{gpu0.name}",
+          "type": "text",
+          "x": 980.0,
+          "y": 94.0
+        },
+        {
+          "background": "#FFFFFF14",
+          "color": "#A66BFF",
+          "group": "GPU",
+          "h": 200.0,
+          "sensor": "gpu0.load",
+          "thickness": 16.0,
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "gauge",
+          "w": 200.0,
+          "x": 540.0,
+          "y": 118.0
+        },
+        {
+          "align": "center",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "size": 52.0,
+          "text": "{gpu0.load:nounit}%",
+          "type": "text",
+          "weight": "bold",
+          "x": 640.0,
+          "y": 178.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 13.0,
+          "text": "{gpu0.pstate}  ·  {gpu0.clock.core}",
+          "type": "text",
+          "x": 640.0,
+          "y": 296.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 15.0,
+          "text": "Temperatura",
+          "type": "text",
+          "x": 772.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "sensor": "gpu0.temp",
+          "size": 17.0,
+          "text": "{gpu0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 130.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 15.0,
+          "text": "Consumo",
+          "type": "text",
+          "x": 772.0,
+          "y": 160.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "size": 17.0,
+          "text": "{gpu0.power}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 160.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "size": 15.0,
+          "text": "VRAM",
+          "type": "text",
+          "x": 772.0,
+          "y": 190.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "size": 17.0,
+          "text": "{gpu0.vram.used:G,.1} / {gpu0.vram.total:G,.0}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 190.0
+        },
+        {
+          "color": "#A66BFF",
+          "fill": "#A66BFF30",
+          "grid": "#FFFFFF10",
+          "group": "GPU",
+          "h": 84.0,
+          "max": 100.0,
+          "min": 0.0,
+          "sensor": "gpu0.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 200.0,
+          "x": 772.0,
+          "y": 226.0
+        },
+        {
+          "color": "#121922",
+          "group": "MEMORIA",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 24.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 13.0,
+          "text": "MEMORIA",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 356.0
+        },
+        {
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 44.0,
+          "text": "{mem.used:G,.1,nounit}",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 384.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 15.0,
+          "text": "GB usados de {mem.total:G,.0}",
+          "type": "text",
+          "x": 304.0,
+          "y": 404.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "gap": 3.0,
+          "gradient": [
+            "#3DDC97",
+            "#FFB547",
+            "#FF4D5E"
+          ],
+          "group": "MEMORIA",
+          "h": 18.0,
+          "locked": true,
+          "radius": 2.0,
+          "segments": 24,
+          "sensor": "mem.load",
+          "type": "bar",
+          "w": 270.0,
+          "x": 44.0,
+          "y": 450.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 15.0,
+          "text": "Uso",
+          "type": "text",
+          "x": 44.0,
+          "y": 484.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "MEMORIA",
+          "locked": true,
+          "sensor": "mem.load",
+          "size": 17.0,
+          "text": "{mem.load}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 314.0,
+          "y": 484.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 15.0,
+          "text": "Comprometida",
+          "type": "text",
+          "x": 44.0,
+          "y": 512.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "MEMORIA",
+          "locked": true,
+          "size": 17.0,
+          "text": "{mem.commit.used:G,.1}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 314.0,
+          "y": 512.0
+        },
+        {
+          "color": "#121922",
+          "group": "RED",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 357.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "RED",
+          "locked": true,
+          "size": 13.0,
+          "text": "RED",
+          "type": "text",
+          "weight": "bold",
+          "x": 377.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "RED",
+          "locked": true,
+          "size": 13.0,
+          "text": "{net.main.name}",
+          "type": "text",
+          "x": 647.0,
+          "y": 355.0
+        },
+        {
+          "color": "#00D1FF",
+          "group": "RED",
+          "locked": true,
+          "size": 16.0,
+          "text": "▼",
+          "type": "text",
+          "x": 377.0,
+          "y": 382.0
+        },
+        {
+          "group": "RED",
+          "locked": true,
+          "size": 24.0,
+          "text": "{net.main.down}",
+          "type": "text",
+          "weight": "bold",
+          "x": 399.0,
+          "y": 378.0
+        },
+        {
+          "color": "#3DDC97",
+          "group": "RED",
+          "locked": true,
+          "size": 16.0,
+          "text": "▲",
+          "type": "text",
+          "x": 377.0,
+          "y": 414.0
+        },
+        {
+          "group": "RED",
+          "locked": true,
+          "size": 24.0,
+          "text": "{net.main.up}",
+          "type": "text",
+          "weight": "bold",
+          "x": 399.0,
+          "y": 410.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF28",
+          "grid": "#FFFFFF10",
+          "group": "RED",
+          "h": 84.0,
+          "locked": true,
+          "samples": 90,
+          "sensor": "net.main.down",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 270.0,
+          "x": 377.0,
+          "y": 452.0
+        },
+        {
+          "color": "#3DDC97",
+          "group": "RED",
+          "h": 84.0,
+          "locked": true,
+          "samples": 90,
+          "sensor": "net.main.up",
+          "thickness": 1.5,
+          "type": "graph",
+          "w": 270.0,
+          "x": 377.0,
+          "y": 452.0
+        },
+        {
+          "color": "#121922",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 690.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "UNIDAD DEL SISTEMA (C:)",
+          "type": "text",
+          "view": 1,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{disk0.bus}",
+          "type": "text",
+          "view": 1,
+          "x": 980.0,
+          "y": 355.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 44.0,
+          "text": "{vol.c.free:G,.0,nounit}",
+          "type": "text",
+          "view": 1,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 380.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "GB libres de {vol.c.total:G,.0}",
+          "type": "text",
+          "view": 1,
+          "x": 980.0,
+          "y": 400.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 18.0,
+          "locked": true,
+          "radius": 9.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 1,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 450.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "Temperatura",
+          "type": "text",
+          "view": 1,
+          "x": 710.0,
+          "y": 484.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "sensor": "disk0.temp",
+          "size": 17.0,
+          "text": "{disk0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 55.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 70.0
+            }
+          ],
+          "type": "text",
+          "view": 1,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 484.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "Salud",
+          "type": "text",
+          "view": 1,
+          "x": 710.0,
+          "y": 512.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "{disk0.health}  ·  {disk0.status}",
+          "type": "text",
+          "view": 1,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 512.0
+        },
+        {
+          "background": "#FFFFFF30",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 6.0,
+          "locked": true,
+          "type": "pages",
+          "w": 60.0,
+          "x": 815.0,
+          "y": 538.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "UNIDADES",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "1 / 2",
+          "type": "text",
+          "view": 2,
+          "x": 980.0,
+          "y": 356.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "C:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 386.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.c.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 389.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.c.free} libres",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 387.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 413.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "D:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 436.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.d.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 439.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.d.free} libres",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 437.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.d.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 463.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "E:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 486.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.e.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 489.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.e.free} libres",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 487.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.e.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 513.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "UNIDADES",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "2 / 2",
+          "type": "text",
+          "view": 3,
+          "x": 980.0,
+          "y": 356.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "F:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 386.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.f.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 389.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.f.free} libres",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 387.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.f.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 413.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "G:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 436.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.g.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 439.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.g.free} libres",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 437.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.g.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 463.0
+        },
+        {
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "H:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 486.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.h.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 489.0
+        },
+        {
+          "align": "right",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.h.free} libres",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 487.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "UNIDAD DEL SISTEMA (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.h.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 513.0
+        }
+      ],
+      "name": "Resumen"
+    },
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "CARGA DE LA CPU",
+          "h": 230.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CARGA DE LA CPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "CARGA DE LA CPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 100.0
+        },
+        {
+          "align": "right",
+          "group": "CARGA DE LA CPU",
+          "locked": true,
+          "size": 22.0,
+          "text": "{cpu.load}",
+          "type": "text",
+          "weight": "bold",
+          "x": 480.0,
+          "y": 94.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF30",
+          "grid": "#FFFFFF10",
+          "group": "CARGA DE LA CPU",
+          "h": 160.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "cpu.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 44.0,
+          "y": 132.0
+        },
+        {
+          "color": "#121922",
+          "group": "CARGA DE LA GPU",
+          "h": 230.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CARGA DE LA GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "CARGA DE LA GPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 100.0
+        },
+        {
+          "align": "right",
+          "group": "CARGA DE LA GPU",
+          "locked": true,
+          "size": 22.0,
+          "text": "{gpu0.load}",
+          "type": "text",
+          "weight": "bold",
+          "x": 980.0,
+          "y": 94.0
+        },
+        {
+          "color": "#A66BFF",
+          "fill": "#A66BFF30",
+          "grid": "#FFFFFF10",
+          "group": "CARGA DE LA GPU",
+          "h": 160.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "gpu0.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 544.0,
+          "y": 132.0
+        },
+        {
+          "color": "#121922",
+          "group": "TEMPERATURA DE LA GPU",
+          "h": 228.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 324.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "TEMPERATURA DE LA GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "TEMPERATURA DE LA GPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "TEMPERATURA DE LA GPU",
+          "locked": true,
+          "sensor": "gpu0.temp",
+          "size": 22.0,
+          "text": "{gpu0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "bold",
+          "x": 480.0,
+          "y": 338.0
+        },
+        {
+          "color": "#FFB547",
+          "fill": "#FFB54730",
+          "grid": "#FFFFFF10",
+          "group": "TEMPERATURA DE LA GPU",
+          "h": 158.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "gpu0.temp",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 44.0,
+          "y": 376.0
+        },
+        {
+          "color": "#121922",
+          "group": "ACTIVIDAD DEL DISCO 0",
+          "h": 228.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 324.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "ACTIVIDAD DEL DISCO 0",
+          "locked": true,
+          "size": 13.0,
+          "text": "ACTIVIDAD DEL DISCO 0",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "ACTIVIDAD DEL DISCO 0",
+          "locked": true,
+          "size": 22.0,
+          "text": "{disk0.activity}",
+          "type": "text",
+          "weight": "bold",
+          "x": 980.0,
+          "y": 338.0
+        },
+        {
+          "color": "#3DDC97",
+          "fill": "#3DDC9730",
+          "grid": "#FFFFFF10",
+          "group": "ACTIVIDAD DEL DISCO 0",
+          "h": 158.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "disk0.activity",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 544.0,
+          "y": 376.0
+        }
+      ],
+      "name": "Historial"
+    },
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "VOLÚMENES",
+          "h": 472.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 976.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 13.0,
+          "text": "VOLÚMENES",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 98.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "C:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 130.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.c.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 132.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.c.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 152.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 140.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.c.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.c.usage} usado de {vol.c.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 154.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "D:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 198.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.d.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 200.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.d.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 220.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.d.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 208.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.d.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 198.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.d.usage} usado de {vol.d.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 222.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "E:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 266.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.e.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 268.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.e.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 288.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.e.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 276.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.e.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 266.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.e.usage} usado de {vol.e.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 290.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "F:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 334.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.f.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 336.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.f.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 356.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.f.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.f.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 334.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.f.usage} usado de {vol.f.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 358.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "G:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 402.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.g.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 404.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.g.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 424.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.g.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 412.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.g.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 402.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.g.usage} usado de {vol.g.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 426.0
+        },
+        {
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 26.0,
+          "text": "H:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 470.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.h.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 472.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.h.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 492.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLÚMENES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.h.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 480.0
+        },
+        {
+          "align": "right",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.h.free} libres",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 470.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLÚMENES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.h.usage} usado de {vol.h.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 494.0
+        }
+      ],
+      "name": "Almacenamiento"
+    }
+  ],
+  "transition_ms": 500,
+  "width": 1024.0
+}

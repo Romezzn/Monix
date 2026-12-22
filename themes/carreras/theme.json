@@ -1,0 +1,817 @@
+{
+ "name": "Carreras",
+ "author": "Monix",
+ "width": 1024,
+ "height": 600,
+ "background": "#000000",
+ "background_image": "fondo.png",
+ "elements": [
+  {
+   "type": "ellipse",
+   "x": 72,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 1,
+     "color": "#19e36b"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 132,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 5.333333333333333,
+     "color": "#19e36b"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 192,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 10.666666666666666,
+     "color": "#19e36b"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 252,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 16,
+     "color": "#19e36b"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 312,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 21.333333333333332,
+     "color": "#19e36b"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 372,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 26.666666666666664,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 432,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 32,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 492,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 37.333333333333336,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 552,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 42.666666666666664,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 612,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 48,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 672,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 53.33333333333333,
+     "color": "#3d7bff"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 732,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 58.666666666666664,
+     "color": "#3d7bff"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 792,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 64,
+     "color": "#3d7bff"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 852,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 69.33333333333334,
+     "color": "#3d7bff"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "ellipse",
+   "x": 912,
+   "y": 24,
+   "w": 40,
+   "h": 40,
+   "color": "#1C1F25",
+   "sensor": "cpu.load",
+   "thresholds": [
+    {
+     "value": 74.66666666666667,
+     "color": "#3d7bff"
+    }
+   ],
+   "group": "Luces",
+   "locked": true
+  },
+  {
+   "type": "rect",
+   "x": 24,
+   "y": 84,
+   "w": 300,
+   "h": 32,
+   "color": "#19E36B",
+   "radius": 6,
+   "sensor": "cpu.temp",
+   "thresholds": [
+    {
+     "value": 70,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "rect",
+   "x": 24,
+   "y": 100,
+   "w": 300,
+   "h": 16,
+   "color": "#19E36B",
+   "sensor": "cpu.temp",
+   "thresholds": [
+    {
+     "value": 70,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 38,
+   "y": 87.13,
+   "text": "Temp. CPU",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 310,
+   "y": 126.37,
+   "text": "{cpu.temp:0,nounit}°",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 38,
+   "y": 221.13,
+   "text": "Frecuencia MHz",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 310,
+   "y": 260.37,
+   "text": "{cpu.clock:0,nounit}",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 38,
+   "y": 355.13,
+   "text": "Consumo CPU",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 310,
+   "y": 394.37,
+   "text": "{cpu.power:0,nounit} W",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "rect",
+   "x": 700,
+   "y": 84,
+   "w": 300,
+   "h": 32,
+   "color": "#19E36B",
+   "radius": 6,
+   "sensor": "gpu0.temp",
+   "thresholds": [
+    {
+     "value": 70,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "rect",
+   "x": 700,
+   "y": 100,
+   "w": 300,
+   "h": 16,
+   "color": "#19E36B",
+   "sensor": "gpu0.temp",
+   "thresholds": [
+    {
+     "value": 70,
+     "color": "#ff2a2a"
+    }
+   ],
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 714,
+   "y": 87.13,
+   "text": "Temp. GPU",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 986,
+   "y": 126.37,
+   "text": "{gpu0.temp:0,nounit}°",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 714,
+   "y": 221.13,
+   "text": "VRAM GB",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 986,
+   "y": 260.37,
+   "text": "{gpu0.vram.used:G,.1,nounit}",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 714,
+   "y": 355.13,
+   "text": "Consumo GPU",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#000000",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 986,
+   "y": 394.37,
+   "text": "{gpu0.power:0,nounit} W",
+   "size": 62,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 512,
+   "y": 101.16,
+   "text": "CPU %",
+   "size": 27,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "align": "center",
+   "group": "Centro",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 512,
+   "y": 73.8,
+   "text": "{cpu.load:0,nounit}",
+   "size": 300,
+   "font": "Bahnschrift Condensed",
+   "weight": 700,
+   "color": "#FFE500",
+   "align": "center",
+   "group": "Centro",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 366,
+   "y": 421.16,
+   "text": "GPU",
+   "size": 27,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#C9CED6",
+   "group": "Centro",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 658,
+   "y": 398.32,
+   "text": "{gpu0.load:0,nounit} %",
+   "size": 54,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "Centro",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 40,
+   "y": 499.13,
+   "text": "RAM",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 324,
+   "y": 499.13,
+   "text": "{mem.used:G,.1}",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 40,
+   "y": 534,
+   "w": 284,
+   "h": 26,
+   "sensor": "mem.load",
+   "color": "#19E36B",
+   "background": "#2A2F37",
+   "segments": 20,
+   "gap": 3,
+   "gradient": [ "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#19E36B", "#FFE500", "#FFE500", "#FFE500", "#FFE500", "#FF2A2A", "#FF2A2A", "#FF2A2A", "#FF2A2A"
+   ],
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 364,
+   "y": 499.13,
+   "text": "Bajada",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 364,
+   "y": 524.23,
+   "text": "{net.main.down}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 546,
+   "y": 499.13,
+   "text": "Subida",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 546,
+   "y": 524.23,
+   "text": "{net.main.up}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "rect",
+   "x": 716,
+   "y": 498,
+   "w": 140,
+   "h": 72,
+   "color": "#00000000",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre C",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 1,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.c.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 1,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre D",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 2,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.d.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 2,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre E",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 3,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.e.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 3,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre F",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 4,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.f.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 4,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre G",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 5,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.g.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 5,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 499.13,
+   "text": "Libre H",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "group": "Discos",
+   "view": 6,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 726,
+   "y": 524.23,
+   "text": "{vol.h.free}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "group": "Discos",
+   "view": 6,
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 984,
+   "y": 499.13,
+   "text": "Hora",
+   "size": 21,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFE500",
+   "align": "right",
+   "group": "Pie",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 984,
+   "y": 524.23,
+   "text": "{time:HH:mm}",
+   "size": 38,
+   "font": "Bahnschrift Condensed",
+   "weight": 600,
+   "color": "#FFFFFF",
+   "align": "right",
+   "group": "Pie",
+   "locked": true
+  }
+ ]
+}

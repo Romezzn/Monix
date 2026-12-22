@@ -1,0 +1,1534 @@
+{
+ "name": "Terminal",
+ "author": "Monix",
+ "width": 1024,
+ "height": 600,
+ "background": "#000000",
+ "background_image": "fondo.png",
+ "elements": [
+  {
+   "type": "text",
+   "x": 24,
+   "y": 18.22,
+   "text": "monix@pc:~$ sensores --vivo",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Cabecera",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 1000,
+   "y": 18.22,
+   "text": "{time:HH:mm:ss}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Cabecera",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 45,
+   "y": 54.15,
+   "text": "cpu",
+   "size": 16,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 87.08,
+   "text": "00",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 90,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.0",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 110.08,
+   "text": "01",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 113,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.1",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 133.08,
+   "text": "02",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 136,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.2",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 156.08,
+   "text": "03",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 159,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.3",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 179.08,
+   "text": "04",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 182,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.4",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 202.08,
+   "text": "05",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 205,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.5",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 225.08,
+   "text": "06",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 228,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.6",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 248.08,
+   "text": "07",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 68,
+   "y": 251,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.7",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 87.08,
+   "text": "08",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 90,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.8",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 110.08,
+   "text": "09",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 113,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.9",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 133.08,
+   "text": "10",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 136,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.10",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 156.08,
+   "text": "11",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 159,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.11",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 179.08,
+   "text": "12",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 182,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.12",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 202.08,
+   "text": "13",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 205,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.13",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 225.08,
+   "text": "14",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 228,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.14",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 196,
+   "y": 248.08,
+   "text": "15",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 222,
+   "y": 251,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.15",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 87.08,
+   "text": "16",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 90,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.16",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 110.08,
+   "text": "17",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 113,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.17",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 133.08,
+   "text": "18",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 136,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.18",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 156.08,
+   "text": "19",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 159,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.19",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 179.08,
+   "text": "20",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 182,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.20",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 202.08,
+   "text": "21",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 205,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.21",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 225.08,
+   "text": "22",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 228,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.22",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 350,
+   "y": 248.08,
+   "text": "23",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 376,
+   "y": 251,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.23",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 87.08,
+   "text": "24",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 90,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.24",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 110.08,
+   "text": "25",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 113,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.25",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 133.08,
+   "text": "26",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 136,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.26",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 156.08,
+   "text": "27",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 159,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.27",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 179.08,
+   "text": "28",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 182,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.28",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 202.08,
+   "text": "29",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 205,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.29",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 225.08,
+   "text": "30",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 228,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.30",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 504,
+   "y": 248.08,
+   "text": "31",
+   "size": 15,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 530,
+   "y": 251,
+   "w": 114,
+   "h": 13,
+   "sensor": "cpu.load.31",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 75,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 2,
+   "group": "Hilos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 288.37,
+   "text": "carga {cpu.load:0,nounit} %",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 204,
+   "y": 288.37,
+   "text": "{cpu.temp:0,nounit} °C",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#F5D76A",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 306,
+   "y": 288.37,
+   "text": "{cpu.clock:0,nounit} MHz",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 448,
+   "y": 288.37,
+   "text": "{cpu.power:0,nounit} W",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 42,
+   "y": 322,
+   "w": 604,
+   "h": 12,
+   "sensor": "cpu.load",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "segments": 60,
+   "gap": 3,
+   "group": "CPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 709,
+   "y": 54.15,
+   "text": "gpu",
+   "size": 16,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 708,
+   "y": 84.32,
+   "text": "{gpu0.load:0,nounit}%",
+   "size": 60,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 99.44,
+   "text": "{gpu0.temp:0,nounit} °C",
+   "size": 20,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#F5D76A",
+   "align": "right",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 125.44,
+   "text": "{gpu0.power:0,nounit} W",
+   "size": 20,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "graph",
+   "x": 706,
+   "y": 168,
+   "w": 276,
+   "h": 96,
+   "sensor": "gpu0.load",
+   "samples": 90,
+   "color": "#86F5A0",
+   "thickness": 2,
+   "fill": "#86F5A022",
+   "min": 0,
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 706,
+   "y": 288.37,
+   "text": "vram {gpu0.vram.used:G,.1}/{gpu0.vram.total:G,0}",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 706,
+   "y": 322,
+   "w": 276,
+   "h": 12,
+   "sensor": "gpu0.vram.load",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "segments": 27,
+   "gap": 3,
+   "group": "GPU",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 45,
+   "y": 372.15,
+   "text": "memoria",
+   "size": 16,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 402.3,
+   "text": "{mem.used:G,.1}",
+   "size": 32,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 318,
+   "y": 416.22,
+   "text": "de {mem.total:G,0}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "align": "right",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 42,
+   "y": 450,
+   "w": 276,
+   "h": 24,
+   "sensor": "mem.load",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "segments": 23,
+   "gap": 4,
+   "gradient": [ "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#86F5A0", "#F5D76A", "#F5D76A", "#F5D76A", "#F5D76A"
+   ],
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 500.22,
+   "text": "usada",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 318,
+   "y": 500.22,
+   "text": "{mem.load:0,nounit} %",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 42,
+   "y": 532.22,
+   "text": "libre",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#3F9A5A",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 318,
+   "y": 532.22,
+   "text": "{mem.free:G,.1}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Memoria",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 377,
+   "y": 372.15,
+   "text": "red",
+   "size": 16,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "Red",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 374,
+   "y": 408.37,
+   "text": "↓ {net.main.down}",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "Red",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 374,
+   "y": 436.37,
+   "text": "↑ {net.main.up}",
+   "size": 19,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#F5D76A",
+   "group": "Red",
+   "locked": true
+  },
+  {
+   "type": "graph",
+   "x": 374,
+   "y": 472,
+   "w": 272,
+   "h": 86,
+   "sensor": "net.main.down",
+   "samples": 90,
+   "color": "#86F5A0",
+   "thickness": 2,
+   "fill": "#86F5A022",
+   "min": 0,
+   "group": "Red",
+   "locked": true
+  },
+  {
+   "type": "graph",
+   "x": 374,
+   "y": 472,
+   "w": 272,
+   "h": 86,
+   "sensor": "net.main.up",
+   "samples": 90,
+   "color": "#F5D76A",
+   "thickness": 2,
+   "min": 0,
+   "group": "Red",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 709,
+   "y": 372.15,
+   "text": "discos",
+   "size": 16,
+   "font": "Cascadia Mono",
+   "weight": 600,
+   "color": "#86F5A0",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 706,
+   "y": 408.22,
+   "text": "C:",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 738,
+   "y": 410,
+   "w": 142,
+   "h": 17,
+   "sensor": "vol.c.usage",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 90,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 3,
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 408.22,
+   "text": "{vol.c.free}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 706,
+   "y": 448.22,
+   "text": "D:",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 738,
+   "y": 450,
+   "w": 142,
+   "h": 17,
+   "sensor": "vol.d.usage",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 90,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 3,
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 448.22,
+   "text": "{vol.d.free}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 706,
+   "y": 488.22,
+   "text": "E:",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 738,
+   "y": 490,
+   "w": 142,
+   "h": 17,
+   "sensor": "vol.e.usage",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 90,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 3,
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 488.22,
+   "text": "{vol.e.free}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 706,
+   "y": 528.22,
+   "text": "F:",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "bar",
+   "x": 738,
+   "y": 530,
+   "w": 142,
+   "h": 17,
+   "sensor": "vol.f.usage",
+   "color": "#86F5A0",
+   "background": "#17402A",
+   "thresholds": [
+    {
+     "value": 90,
+     "color": "#F5D76A"
+    }
+   ],
+   "segments": 14,
+   "gap": 3,
+   "group": "Discos",
+   "locked": true
+  },
+  {
+   "type": "text",
+   "x": 982,
+   "y": 528.22,
+   "text": "{vol.f.free}",
+   "size": 17,
+   "font": "Cascadia Mono",
+   "color": "#86F5A0",
+   "align": "right",
+   "group": "Discos",
+   "locked": true
+  }
+ ]
+}

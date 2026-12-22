@@ -1,0 +1,1889 @@
+{
+  "author": "Monix",
+  "background": "#0A0E13",
+  "color": "#E8EEF5",
+  "height": 600.0,
+  "name": "Monix Default",
+  "overlay": [
+    {
+      "color": "#00D1FF",
+      "size": 24.0,
+      "text": "MONIX",
+      "type": "text",
+      "weight": "black",
+      "x": 24.0,
+      "y": 14.0
+    },
+    {
+      "color": "#7C8A9E",
+      "size": 15.0,
+      "text": "{date:dddd, d MMMM yyyy}",
+      "type": "text",
+      "x": 122.0,
+      "y": 22.0
+    },
+    {
+      "align": "right",
+      "size": 30.0,
+      "text": "{time:HH:mm:ss}",
+      "type": "text",
+      "weight": "semibold",
+      "x": 1000.0,
+      "y": 10.0
+    },
+    {
+      "color": "#FFFFFF14",
+      "thickness": 1.0,
+      "type": "line",
+      "w": 976.0,
+      "x": 24.0,
+      "y": 64.0
+    },
+    {
+      "background": "#FFFFFF30",
+      "color": "#00D1FF",
+      "h": 8.0,
+      "type": "pages",
+      "w": 1024.0,
+      "x": 0.0,
+      "y": 572.0
+    }
+  ],
+  "page_duration": 12.0,
+  "pages": [
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "CPU",
+          "h": 246.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "CPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 96.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "{cpu.name}",
+          "type": "text",
+          "x": 480.0,
+          "y": 94.0
+        },
+        {
+          "background": "#FFFFFF14",
+          "color": "#00D1FF",
+          "group": "CPU",
+          "h": 200.0,
+          "locked": true,
+          "sensor": "cpu.load",
+          "thickness": 16.0,
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "gauge",
+          "w": 200.0,
+          "x": 40.0,
+          "y": 118.0
+        },
+        {
+          "align": "center",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "locked": true,
+          "size": 52.0,
+          "text": "{cpu.load:nounit}",
+          "type": "text",
+          "weight": "bold",
+          "x": 140.0,
+          "y": 180.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "% LOAD",
+          "type": "text",
+          "weight": "bold",
+          "x": 140.0,
+          "y": 242.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "{cpu.threads} threads",
+          "type": "text",
+          "x": 140.0,
+          "y": 296.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "Clock",
+          "type": "text",
+          "x": 272.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "locked": true,
+          "size": 17.0,
+          "text": "{cpu.clock}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 130.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "Temperature",
+          "type": "text",
+          "x": 272.0,
+          "y": 160.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "locked": true,
+          "sensor": "cpu.temp",
+          "size": 17.0,
+          "text": "{cpu.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 160.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "Power",
+          "type": "text",
+          "x": 272.0,
+          "y": 190.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "CPU",
+          "locked": true,
+          "size": 17.0,
+          "text": "{cpu.power}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 472.0,
+          "y": 190.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF30",
+          "grid": "#FFFFFF10",
+          "group": "CPU",
+          "h": 84.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "sensor": "cpu.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 200.0,
+          "x": 272.0,
+          "y": 226.0
+        },
+        {
+          "color": "#121922",
+          "group": "GPU",
+          "h": 246.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "GPU",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 96.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "{gpu0.name}",
+          "type": "text",
+          "x": 980.0,
+          "y": 94.0
+        },
+        {
+          "background": "#FFFFFF14",
+          "color": "#A66BFF",
+          "group": "GPU",
+          "h": 200.0,
+          "locked": true,
+          "sensor": "gpu0.load",
+          "thickness": 16.0,
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "gauge",
+          "w": 200.0,
+          "x": 540.0,
+          "y": 118.0
+        },
+        {
+          "align": "center",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "locked": true,
+          "size": 52.0,
+          "text": "{gpu0.load:nounit}",
+          "type": "text",
+          "weight": "bold",
+          "x": 640.0,
+          "y": 180.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "% LOAD",
+          "type": "text",
+          "weight": "bold",
+          "x": 640.0,
+          "y": 242.0
+        },
+        {
+          "align": "center",
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 13.0,
+          "text": "{gpu0.pstate}  ·  {gpu0.clock.core}",
+          "type": "text",
+          "x": 640.0,
+          "y": 296.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "Temperature",
+          "type": "text",
+          "x": 772.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "locked": true,
+          "sensor": "gpu0.temp",
+          "size": 17.0,
+          "text": "{gpu0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 130.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "Power",
+          "type": "text",
+          "x": 772.0,
+          "y": 160.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "locked": true,
+          "size": 17.0,
+          "text": "{gpu0.power}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 160.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU",
+          "locked": true,
+          "size": 15.0,
+          "text": "VRAM",
+          "type": "text",
+          "x": 772.0,
+          "y": 190.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "GPU",
+          "locked": true,
+          "size": 17.0,
+          "text": "{gpu0.vram.used:G,.1} / {gpu0.vram.total:G,.0}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 972.0,
+          "y": 190.0
+        },
+        {
+          "color": "#A66BFF",
+          "fill": "#A66BFF30",
+          "grid": "#FFFFFF10",
+          "group": "GPU",
+          "h": 84.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "sensor": "gpu0.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 200.0,
+          "x": 772.0,
+          "y": 226.0
+        },
+        {
+          "color": "#121922",
+          "group": "MEMORY",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 24.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORY",
+          "locked": true,
+          "size": 13.0,
+          "text": "MEMORY",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 356.0
+        },
+        {
+          "group": "MEMORY",
+          "locked": true,
+          "size": 44.0,
+          "text": "{mem.used:G,.1,nounit}",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 384.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "MEMORY",
+          "locked": true,
+          "size": 15.0,
+          "text": "GB used of {mem.total:G,.0}",
+          "type": "text",
+          "x": 304.0,
+          "y": 404.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "gap": 3.0,
+          "gradient": [
+            "#3DDC97",
+            "#FFB547",
+            "#FF4D5E"
+          ],
+          "group": "MEMORY",
+          "h": 18.0,
+          "locked": true,
+          "radius": 2.0,
+          "segments": 24,
+          "sensor": "mem.load",
+          "type": "bar",
+          "w": 270.0,
+          "x": 44.0,
+          "y": 450.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORY",
+          "locked": true,
+          "size": 15.0,
+          "text": "Usage",
+          "type": "text",
+          "x": 44.0,
+          "y": 484.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "MEMORY",
+          "locked": true,
+          "sensor": "mem.load",
+          "size": 17.0,
+          "text": "{mem.load}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 90.0
+            }
+          ],
+          "type": "text",
+          "weight": "semibold",
+          "x": 314.0,
+          "y": 484.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "MEMORY",
+          "locked": true,
+          "size": 15.0,
+          "text": "Committed",
+          "type": "text",
+          "x": 44.0,
+          "y": 512.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "MEMORY",
+          "locked": true,
+          "size": 17.0,
+          "text": "{mem.commit.used:G,.1}",
+          "type": "text",
+          "weight": "semibold",
+          "x": 314.0,
+          "y": 512.0
+        },
+        {
+          "color": "#121922",
+          "group": "NETWORK",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 357.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "NETWORK",
+          "locked": true,
+          "size": 13.0,
+          "text": "NETWORK",
+          "type": "text",
+          "weight": "bold",
+          "x": 377.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "NETWORK",
+          "locked": true,
+          "size": 13.0,
+          "text": "{net.main.name}",
+          "type": "text",
+          "x": 647.0,
+          "y": 355.0
+        },
+        {
+          "color": "#00D1FF",
+          "group": "NETWORK",
+          "locked": true,
+          "size": 16.0,
+          "text": "▼",
+          "type": "text",
+          "x": 377.0,
+          "y": 382.0
+        },
+        {
+          "group": "NETWORK",
+          "locked": true,
+          "size": 24.0,
+          "text": "{net.main.down}",
+          "type": "text",
+          "weight": "bold",
+          "x": 399.0,
+          "y": 378.0
+        },
+        {
+          "color": "#3DDC97",
+          "group": "NETWORK",
+          "locked": true,
+          "size": 16.0,
+          "text": "▲",
+          "type": "text",
+          "x": 377.0,
+          "y": 414.0
+        },
+        {
+          "group": "NETWORK",
+          "locked": true,
+          "size": 24.0,
+          "text": "{net.main.up}",
+          "type": "text",
+          "weight": "bold",
+          "x": 399.0,
+          "y": 410.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF28",
+          "grid": "#FFFFFF10",
+          "group": "NETWORK",
+          "h": 84.0,
+          "locked": true,
+          "samples": 90,
+          "sensor": "net.main.down",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 270.0,
+          "x": 377.0,
+          "y": 452.0
+        },
+        {
+          "color": "#3DDC97",
+          "group": "NETWORK",
+          "h": 84.0,
+          "locked": true,
+          "samples": 90,
+          "sensor": "net.main.up",
+          "thickness": 1.5,
+          "type": "graph",
+          "w": 270.0,
+          "x": 377.0,
+          "y": 452.0
+        },
+        {
+          "color": "#121922",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 212.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 310.0,
+          "x": 690.0,
+          "y": 340.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "SYSTEM DRIVE (C:)",
+          "type": "text",
+          "view": 1,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{disk0.bus}",
+          "type": "text",
+          "view": 1,
+          "x": 980.0,
+          "y": 355.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 44.0,
+          "text": "{vol.c.free:G,.0,nounit}",
+          "type": "text",
+          "view": 1,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 380.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "GB free of {vol.c.total:G,.0}",
+          "type": "text",
+          "view": 1,
+          "x": 980.0,
+          "y": 400.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 18.0,
+          "locked": true,
+          "radius": 9.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 1,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 450.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "Temperature",
+          "type": "text",
+          "view": 1,
+          "x": 710.0,
+          "y": 484.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "sensor": "disk0.temp",
+          "size": 17.0,
+          "text": "{disk0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 55.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 70.0
+            }
+          ],
+          "type": "text",
+          "view": 1,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 484.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "Health",
+          "type": "text",
+          "view": 1,
+          "x": 710.0,
+          "y": 512.0
+        },
+        {
+          "align": "right",
+          "color": "#E8EEF5",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "{disk0.health}  ·  {disk0.status}",
+          "type": "text",
+          "view": 1,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 512.0
+        },
+        {
+          "background": "#FFFFFF30",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 6.0,
+          "locked": true,
+          "type": "pages",
+          "w": 60.0,
+          "x": 815.0,
+          "y": 538.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "DRIVES",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "1 / 2",
+          "type": "text",
+          "view": 2,
+          "x": 980.0,
+          "y": 356.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "C:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 386.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.c.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 389.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.c.free} free",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 387.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 413.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "D:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 436.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.d.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 439.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.d.free} free",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 437.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.d.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 463.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "E:",
+          "type": "text",
+          "view": 2,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 486.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.e.label}",
+          "type": "text",
+          "view": 2,
+          "x": 740.0,
+          "y": 489.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.e.free} free",
+          "type": "text",
+          "view": 2,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 487.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.e.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 2,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 513.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "DRIVES",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 356.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "2 / 2",
+          "type": "text",
+          "view": 3,
+          "x": 980.0,
+          "y": 356.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "F:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 386.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.f.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 389.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.f.free} free",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 387.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.f.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 413.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "G:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 436.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.g.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 439.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.g.free} free",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 437.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.g.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 463.0
+        },
+        {
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 17.0,
+          "text": "H:",
+          "type": "text",
+          "view": 3,
+          "weight": "bold",
+          "x": 710.0,
+          "y": 486.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 13.0,
+          "text": "{vol.h.label}",
+          "type": "text",
+          "view": 3,
+          "x": 740.0,
+          "y": 489.0
+        },
+        {
+          "align": "right",
+          "group": "SYSTEM DRIVE (C:)",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.h.free} free",
+          "type": "text",
+          "view": 3,
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 487.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "SYSTEM DRIVE (C:)",
+          "h": 8.0,
+          "locked": true,
+          "radius": 4.0,
+          "sensor": "vol.h.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "view": 3,
+          "w": 270.0,
+          "x": 710.0,
+          "y": 513.0
+        }
+      ],
+      "name": "Overview"
+    },
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "CPU LOAD",
+          "h": 230.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "CPU LOAD",
+          "locked": true,
+          "size": 13.0,
+          "text": "CPU LOAD",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 100.0
+        },
+        {
+          "align": "right",
+          "group": "CPU LOAD",
+          "locked": true,
+          "size": 22.0,
+          "text": "{cpu.load}",
+          "type": "text",
+          "weight": "bold",
+          "x": 480.0,
+          "y": 94.0
+        },
+        {
+          "color": "#00D1FF",
+          "fill": "#00D1FF30",
+          "grid": "#FFFFFF10",
+          "group": "CPU LOAD",
+          "h": 160.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "cpu.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 44.0,
+          "y": 132.0
+        },
+        {
+          "color": "#121922",
+          "group": "GPU LOAD",
+          "h": 230.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU LOAD",
+          "locked": true,
+          "size": 13.0,
+          "text": "GPU LOAD",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 100.0
+        },
+        {
+          "align": "right",
+          "group": "GPU LOAD",
+          "locked": true,
+          "size": 22.0,
+          "text": "{gpu0.load}",
+          "type": "text",
+          "weight": "bold",
+          "x": 980.0,
+          "y": 94.0
+        },
+        {
+          "color": "#A66BFF",
+          "fill": "#A66BFF30",
+          "grid": "#FFFFFF10",
+          "group": "GPU LOAD",
+          "h": 160.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "gpu0.load",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 544.0,
+          "y": 132.0
+        },
+        {
+          "color": "#121922",
+          "group": "GPU TEMPERATURE",
+          "h": 228.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 24.0,
+          "y": 324.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "GPU TEMPERATURE",
+          "locked": true,
+          "size": 13.0,
+          "text": "GPU TEMPERATURE",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "GPU TEMPERATURE",
+          "locked": true,
+          "sensor": "gpu0.temp",
+          "size": 22.0,
+          "text": "{gpu0.temp}",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 70.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 85.0
+            }
+          ],
+          "type": "text",
+          "weight": "bold",
+          "x": 480.0,
+          "y": 338.0
+        },
+        {
+          "color": "#FFB547",
+          "fill": "#FFB54730",
+          "grid": "#FFFFFF10",
+          "group": "GPU TEMPERATURE",
+          "h": 158.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "gpu0.temp",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 44.0,
+          "y": 376.0
+        },
+        {
+          "color": "#121922",
+          "group": "DISK ACTIVITY (DRIVE 0)",
+          "h": 228.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 476.0,
+          "x": 524.0,
+          "y": 324.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "DISK ACTIVITY (DRIVE 0)",
+          "locked": true,
+          "size": 13.0,
+          "text": "DISK ACTIVITY (DRIVE 0)",
+          "type": "text",
+          "weight": "bold",
+          "x": 544.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "DISK ACTIVITY (DRIVE 0)",
+          "locked": true,
+          "size": 22.0,
+          "text": "{disk0.activity}",
+          "type": "text",
+          "weight": "bold",
+          "x": 980.0,
+          "y": 338.0
+        },
+        {
+          "color": "#3DDC97",
+          "fill": "#3DDC9730",
+          "grid": "#FFFFFF10",
+          "group": "DISK ACTIVITY (DRIVE 0)",
+          "h": 158.0,
+          "locked": true,
+          "max": 100.0,
+          "min": 0.0,
+          "samples": 180,
+          "sensor": "disk0.activity",
+          "thickness": 2.0,
+          "type": "graph",
+          "w": 436.0,
+          "x": 544.0,
+          "y": 376.0
+        }
+      ],
+      "name": "History"
+    },
+    {
+      "elements": [
+        {
+          "color": "#121922",
+          "group": "VOLUMES",
+          "h": 472.0,
+          "locked": true,
+          "radius": 14.0,
+          "type": "rect",
+          "w": 976.0,
+          "x": 24.0,
+          "y": 80.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 13.0,
+          "text": "VOLUMES",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 98.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "C:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 130.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.c.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 132.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.c.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 152.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.c.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 140.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.c.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 130.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.c.usage} used of {vol.c.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 154.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "D:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 198.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.d.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 200.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.d.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 220.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.d.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 208.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.d.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 198.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.d.usage} used of {vol.d.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 222.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "E:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 266.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.e.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 268.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.e.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 288.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.e.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 276.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.e.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 266.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.e.usage} used of {vol.e.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 290.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "F:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 334.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.f.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 336.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.f.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 356.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.f.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 344.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.f.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 334.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.f.usage} used of {vol.f.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 358.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "G:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 402.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.g.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 404.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.g.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 424.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.g.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 412.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.g.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 402.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.g.usage} used of {vol.g.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 426.0
+        },
+        {
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 26.0,
+          "text": "H:",
+          "type": "text",
+          "weight": "bold",
+          "x": 44.0,
+          "y": 470.0
+        },
+        {
+          "color": "#E8EEF5",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 15.0,
+          "text": "{vol.h.label}",
+          "type": "text",
+          "x": 96.0,
+          "y": 472.0
+        },
+        {
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.h.fs}",
+          "type": "text",
+          "x": 96.0,
+          "y": 492.0
+        },
+        {
+          "background": "#FFFFFF12",
+          "color": "#00D1FF",
+          "group": "VOLUMES",
+          "h": 16.0,
+          "locked": true,
+          "radius": 8.0,
+          "sensor": "vol.h.usage",
+          "thresholds": [
+            {
+              "color": "#FFB547",
+              "value": 85.0
+            },
+            {
+              "color": "#FF4D5E",
+              "value": 95.0
+            }
+          ],
+          "type": "bar",
+          "w": 440.0,
+          "x": 300.0,
+          "y": 480.0
+        },
+        {
+          "align": "right",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 17.0,
+          "text": "{vol.h.free} free",
+          "type": "text",
+          "weight": "semibold",
+          "x": 980.0,
+          "y": 470.0
+        },
+        {
+          "align": "right",
+          "color": "#7C8A9E",
+          "group": "VOLUMES",
+          "locked": true,
+          "size": 12.0,
+          "text": "{vol.h.usage} used of {vol.h.total}",
+          "type": "text",
+          "x": 980.0,
+          "y": 494.0
+        }
+      ],
+      "name": "Storage"
+    }
+  ],
+  "transition_ms": 500,
+  "width": 1024.0
+}
