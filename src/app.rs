@@ -742,7 +742,9 @@ fn tray_data(hwnd: HWND) -> NOTIFYICONDATAW {
     };
     unsafe {
         let hinst = GetModuleHandleW(None).unwrap_or_default();
-        nid.hIcon = LoadIconW(Some(hinst.into()), PCWSTR(1 as _)).unwrap_or_else(|_| LoadIconW(None, IDI_APPLICATION).unwrap_or_default());
+        // The small drawing made for the tray, not the big one shrunk.
+        let small = LoadImageW(Some(hinst.into()), PCWSTR(1 as _), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_SHARED);
+        nid.hIcon = small.map(|h| HICON(h.0)).unwrap_or_else(|_| LoadIconW(None, IDI_APPLICATION).unwrap_or_default());
     }
     for (i, c) in "Monix".encode_utf16().enumerate() {
         nid.szTip[i] = c;

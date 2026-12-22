@@ -6,6 +6,10 @@ description = "Lightweight sensor panel for auxiliary screens (AIDA64 SensorPane
 license = "MIT"
 repository = "https://github.com/Romezzn/Monix"
 publish = false
+build = "build.rs"
+
+[build-dependencies]
+winresource = "0.1"
 
 [[bin]]
 name = "Monix"

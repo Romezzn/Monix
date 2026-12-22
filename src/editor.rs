@@ -314,7 +314,7 @@ pub struct Editor {
 
 pub fn run(theme: Option<String>) -> Result<(), String> {
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
+        viewport: egui::ViewportBuilder::default().with_icon(eframe::icon_data::from_png_bytes(include_bytes!("monix.png")).unwrap_or_default())
             .with_title(tr("Monix Editor"))
             .with_inner_size([1440.0, 880.0])
             .with_min_inner_size([1000.0, 620.0]),
