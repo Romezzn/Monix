@@ -27,7 +27,7 @@ A lightweight sensor panel for auxiliary screens: a free and open-source alterna
 
 You need Windows 10 or 11.
 
-1. Build `Monix.exe` (see [Building](#building)) and keep it next to the `themes` folder.
+1. Download the ZIP of the [latest release](https://github.com/Romezzn/Monix/releases/latest) and unzip the whole folder (`Monix.exe` needs `themes` next to it). You can also [build it](#building).
 2. Run `Monix.exe`. It opens on your smallest secondary screen (or a window on the main one).
 3. Right-click the panel or the tray icon for the menu (on a touch screen, press and hold).
 4. To change pages: tap or click the panel (next page), swipe or drag left/up (next) or right/down (previous), or use the mouse wheel.
@@ -165,6 +165,7 @@ You need [Rust](https://rustup.rs) and the MSVC build tools.
 git clone https://github.com/Romezzn/Monix.git
 cd Monix\src
 .\build.ps1        # builds in release mode and copies Monix.exe to the root folder
+.\release.ps1      # makes the ZIP for a release
 ```
 
 ### Adding a language

@@ -27,7 +27,7 @@ Un panel de sensores ligero para pantallas auxiliares: una alternativa libre y d
 
 Necesitas Windows 10 u 11.
 
-1. Compila `Monix.exe` (mira [Compilar](#compilar)) y déjalo junto a la carpeta `themes`.
+1. Descarga el ZIP de la [última versión](https://github.com/Romezzn/Monix/releases/latest) y descomprime toda la carpeta (`Monix.exe` necesita `themes` al lado). También puedes [compilarlo](#compilar).
 2. Ejecuta `Monix.exe`. Se abre en tu pantalla secundaria más pequeña (o en una ventana en la principal).
 3. Haz clic derecho en el panel o en el icono de la bandeja para ver el menú (en una pantalla táctil, mantén el dedo pulsado).
 4. Para cambiar de página: toca o haz clic en el panel (página siguiente), desliza o arrastra hacia la izquierda/arriba (siguiente) o hacia la derecha/abajo (anterior), o usa la rueda del ratón.
@@ -171,6 +171,7 @@ Necesitas [Rust](https://rustup.rs) y las herramientas de compilación de MSVC.
 git clone https://github.com/Romezzn/Monix.git
 cd Monix\src
 .\build.ps1        # compila en modo release y copia Monix.exe a la carpeta raíz
+.\release.ps1      # crea el ZIP para publicar una versión
 ```
 
 ### Añadir un idioma
